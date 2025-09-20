@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vector-quantize-mlx"
+version = "0.1.0"
+description = "High-performance vector quantization library for Apple's MLX framework"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "vector-quantize-mlx contributors"}
+]
+keywords = ["machine learning", "vector quantization", "mlx", "apple silicon", "vq-vae"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "mlx>=0.0.8",
+    "numpy>=1.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "black",
+    "isort",
+    "flake8",
+    "mypy",
+]
+examples = [
+    "matplotlib",
+    "datasets",
+    "pillow",
+]
+
+[project.urls]
+Homepage = "https://github.com/lucidrains/vector-quantize-mlx"
+Repository = "https://github.com/lucidrains/vector-quantize-mlx"
+Issues = "https://github.com/lucidrains/vector-quantize-mlx/issues"
+
+[tool.setuptools.packages.find]
+include = ["vector_quantize_mlx*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.isort]
+profile = "black"
+line_length = 100

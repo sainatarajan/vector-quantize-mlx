@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep:*)",
+      "Bash(awk:*)",
+      "Bash(mkdir:*)",
+      "Bash(python tests:*)",
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "Bash(timeout 60 python autoencoder.py)",
+      "Bash(timeout 60 python examples/autoencoder.py)",
+      "Bash(PYTHONPATH=/Users/sainatarajan/ddrive/myprojects/vector-quantize-mlx python -c \"\ntry:\n    print('Testing complete library import...')\n    from vector_quantize_mlx import VectorQuantize, FSQ\n    import mlx.core as mx\n    import mlx.nn as nn\n    \n    print('✓ All imports successful')\n    \n    print('Testing VectorQuantize...')\n    vq = VectorQuantize(dim=32, codebook_size=64)\n    x = mx.random.normal((2, 8, 32))\n    quantized, indices, commit_loss = vq(x)\n    print(f'VQ - Input: {x.shape}, Output: {quantized.shape}, Indices: {indices.shape}')\n    \n    print('Testing FSQ...')\n    fsq = FSQ(levels=[4, 4, 4, 4], dim=32)\n    quantized_fsq, indices_fsq = fsq(x)\n    print(f'FSQ - Input: {x.shape}, Output: {quantized_fsq.shape}, Indices: {indices_fsq.shape}')\n    \n    print('✓ All tests passed! Library is working correctly.')\n    \nexcept Exception as e:\n    print(f'Error: {e}')\n    import traceback\n    traceback.print_exc()\n\")",
+      "Bash(PYTHONPATH=/Users/sainatarajan/ddrive/myprojects/vector-quantize-mlx python test_install.py)",
+      "Bash(PYTHONPATH=. python test_install.py)",
+      "Bash(PYTHONPATH=. python test_numerical_consistency.py)",
+      "Bash(PYTHONPATH=. python:*)",
+      "Bash(rg:*)",
+      "Bash(rm:*)",
+      "Bash(find:*)"
+    ],
+    "deny": []
+  }
+}
